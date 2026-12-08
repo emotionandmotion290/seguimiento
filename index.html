@@ -112,6 +112,7 @@ th:first-child,td:first-child{text-align:left}
     <h2>Al despertar</h2>
     <div class="row"><label for="h_med">Meditación<small>40 minutos, lo primero de la mañana</small></label><input type="checkbox" id="h_med"></div>
     <div class="row"><label for="h_mov">Movilidad · unos 5 minutos<small>Despacio, 5-8 de cada: 1) de cuclillas, siéntate y sube la cadera apoyado en las manos, con los dedos hacia fuera por la muñeca; 2) sentado en 90/90, gira las rodillas de un lado al otro; 3) de rodillas, frente al suelo y luego estira los brazos hacia delante bajando el pecho. Rodillas y hombro derecho sin pasar de 3/10. <a href="https://www.instagram.com/reel/DgpeAw2R0az/" target="_blank" rel="noopener">▶ Ver el vídeo</a></small></label><input type="checkbox" id="h_mov"></div>
+    <div class="row"><label for="h_tai">Taichí y qigong · 9 minutos<small>1 minuto cada uno: 1) saltitos suaves sobre la parte delantera del pie (si molesta el tobillo derecho, marcha); 2) ondas con el cuerpo; 3) giros de tronco; 4) balanceo de brazos; 5) brazos sueltos; 6) swing de golf; 7) marcha con rodillas arriba; 8) sentadilla abierta, puntas hacia fuera; 9) aguantar abajo en sentadilla abierta. Rodillas hacia donde apuntan los pies, sin tirones en la lumbar. <a href="https://www.instagram.com/reel/DdOH685o1j6/" target="_blank" rel="noopener">▶ Ver el vídeo</a></small></label><input type="checkbox" id="h_tai"></div>
   </div>
 
   <div class="card">
@@ -311,7 +312,7 @@ const fmt=s=>{const d=parse(s);return DN[d.getDay()]+' '+d.getDate()+'/'+(d.getM
 let cur=iso(new Date());
 const day=s=>S.days[s]||(S.days[s]={});
 
-const CHK=['h_med','h_mov','r_fisio','h_com','h_cen','h_cena'];
+const CHK=['h_med','h_mov','h_tai','r_fisio','h_com','h_cen','h_cena'];
 const PAIN=[['p_tob','v_tob'],['p_rod','v_rod'],['p_mun','v_mun']];
 const doneIn=(d,L)=>!!(d&&d.ex&&L.some(e=>d.ex[e.k]));
 const rut1Done=d=>!!(d&&(d.r_cal||d.r_cad||d.r_eq||d.r_abd))||doneIn(d,EX.filter(e=>e.r!==2));

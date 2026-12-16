@@ -112,11 +112,10 @@ th:first-child,td:first-child{text-align:left}
     <h2>Al despertar</h2>
     <div class="row"><label for="h_med">Meditación<small>40 minutos, lo primero de la mañana</small></label><input type="checkbox" id="h_med"></div>
     <div class="row"><label for="h_mov">Movilidad del fisio · todos los días<small>Despacio y respirando. Dolor hasta 3/10. Los ▶ abren tus vídeos con el fisio.<br>1) <b>Rodilla al pecho, hacia el hombro contrario · 30 s × 3 cada pierna</b>: Después, las dos rodillas juntas. Que no duela el coxis: si duele, no subas tanto las rodillas. Al bajar, primero una pierna y luego la otra. <a data-k="mv_rodpecho" data-n="Rodilla al pecho, hacia el hombro contrario" href="https://www.youtube.com/results?search_query=rodilla%20al%20pecho%20hombro%20contrario%20estiramiento" target="_blank" rel="noopener">▶</a><br>2) <b>Piramidal · 30 s × 3 cada pierna</b>: Boca arriba: una mano en la rodilla y la otra en la pierna, como te enseña el fisio en el vídeo. <a data-k="mv_piramidal" data-n="Piramidal" href="https://www.youtube.com/results?search_query=estiramiento%20piramidal%20tumbado" target="_blank" rel="noopener">▶</a><br>3) <b>Rodillas a los lados · 5 por lado</b>: Boca arriba, rodillas dobladas y pies en el suelo: deja caer las dos rodillas a un lado, aguanta 5 s, vuelve al centro y al otro lado. <a data-k="mv_rodlados" data-n="Rodillas a los lados" href="https://www.youtube.com/results?search_query=rotacion%20rodillas%20tumbado%20lumbar" target="_blank" rel="noopener">▶</a><br>4) <b>Piernas abiertas, sentado · 30 s × 3</b>: Espalda recta, manos en el suelo. <a data-k="mv_abiertas" data-n="Piernas abiertas, sentado" href="https://www.youtube.com/results?search_query=estiramiento%20aductores%20sentado%20piernas%20abiertas" target="_blank" rel="noopener">▶</a><br>5) <b>Cuclilla profunda · tiempo por confirmar</b>: Baja hasta abajo, talones en el suelo. Busca estirar con el cuerpo erguido, más que echarte hacia delante. <a data-k="mv_cuclilla" data-n="Cuclilla profunda" href="https://www.youtube.com/results?search_query=sentadilla%20profunda%20movilidad" target="_blank" rel="noopener">▶</a><br>6) <b>Almeja, sentado (90/90) · 30 s × 3 por lado</b>: Coloca primero el pie más cerca de ti. Apóyate en la mano y, con las semanas, ve soltándola: primero un dedo, luego dos y al final sin mano. Todavía no la sueltes. <a data-k="mv_almeja" data-n="Almeja, sentado (90/90)" href="https://www.youtube.com/results?search_query=90%2090%20cadera%20sentado" target="_blank" rel="noopener">▶</a><br>7) <b>Psoas con silla · 30 s por pierna (15 s si no aguantas)</b>: Rodilla de atrás en el suelo y agarrado a la silla. Tiene que tirar delante de la cadera y del muslo de la pierna de abajo. La rodilla de delante no debe doler: si notas el tendón, echa el cuerpo hacia atrás. <a data-k="mv_psoas" data-n="Psoas con silla" href="https://www.youtube.com/results?search_query=estiramiento%20psoas%20rodilla%20en%20el%20suelo%20silla" target="_blank" rel="noopener">▶</a><br>8) <b>Pelota de tenis · 3 × 10 por pierna</b>: Sentado, con la pelota bajo el pie, como en el vídeo. <a data-k="mv_pelota" data-n="Pelota de tenis" href="https://www.youtube.com/results?search_query=pelota%20de%20tenis%20pie%20sentado%20ejercicio" target="_blank" rel="noopener">▶</a><br>9) <b>Paloma, al final, sobre la mesa · 30 s × 3</b>: La pierna de delante doblada sobre la mesa y el cuerpo erguido. <a href="https://www.youtube.com/results?search_query=pigeon%20stretch%20on%20table" target="_blank" rel="noopener">▶</a></small></label><input type="checkbox" id="h_mov"></div>
-    <div class="row"><label for="h_tai">Taichí y qigong · 9 minutos<small>1 minuto cada uno: 1) saltitos suaves sobre la parte delantera del pie (si molesta el tobillo derecho, marcha); 2) ondas con el cuerpo; 3) giros de tronco; 4) balanceo de brazos; 5) brazos sueltos; 6) swing de golf; 7) marcha con rodillas arriba; 8) sentadilla abierta, puntas hacia fuera; 9) aguantar abajo en sentadilla abierta. Rodillas hacia donde apuntan los pies, sin tirones en la lumbar. <a href="https://www.instagram.com/reel/DdOH685o1j6/" target="_blank" rel="noopener">▶ Ver el vídeo</a></small></label><input type="checkbox" id="h_tai"></div>
   </div>
 
   <div class="card">
-    <h2>Suplementos <span class="note">· el colágeno, antes de la rutina</span></h2>
+    <h2>Suplementos <span class="note">· en el orden del día</span></h2>
     <div id="suppList"></div>
     <p class="note" id="suppEmpty">Añade tus suplementos en «Ajustes».</p>
   </div>
@@ -292,6 +291,18 @@ if(!S.psyV){if(!S.supps.some(x=>x.id==='psy1'))S.supps.push({id:'psy1',name:'Psy
 if((S.psyV||0)<2){const q=S.supps.find(x=>x.id==='psy2');if(q){q.name='Psyllium · media tarde (desde la 2.ª semana)';q.when='Con la merienda o solo con agua · 2 h lejos del magnesio'}S.psyV=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(!S.d3V){const v=S.supps.find(x=>x.id==='d3');if(v){v.name='Vitamina D3+K2 en gotas (Gloryfeel)';v.dose='2 gotas (2.000 UI)';v.when='Desayuno, con algo de grasa · ya no las cápsulas';delete v.each}S.d3V=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(!S.creV){if(!S.supps.some(x=>x.id==='cre'||/creatina/i.test(x.name)))S.supps.push({id:'cre',name:'Creatina',dose:'3-5 g en agua, zumo o con el café',when:'Desayuno · todos los días, también sin entrenar · 2,5-3 l de agua al día'});S.creV=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.ordV){const f=id=>S.supps.find(x=>x.id===id);let v;
+  if(v=f('col')){v.when='Al levantarte · 30-60 min antes del ejercicio'}
+  if(v=f('psy1')){v.name='Psyllium · justo antes del desayuno';v.dose='1 cucharadita (3,5-5 g) en un vaso grande de agua, beber enseguida y otro vaso de agua después';v.when='Al terminar el ejercicio (los días sin ejercicio, al levantarte) · desayunar enseguida · pastillas, 1 h antes o después'}
+  if(v=f('cre')){v.when='Desayuno · lo único del desayuno · todos los días, también sin entrenar · 2,5-3 l de agua al día'}
+  if(v=f('d3')){v.when='Comida, con algo de grasa · ya no las cápsulas'}
+  if(v=f('cur')){v.when='Comida'}
+  if(!S.supps.some(x=>x.id==='mel'||/melena/i.test(x.name)))S.supps.push({id:'mel',name:'Melena de león',dose:'La del bote',when:'Comida'});
+  if(v=f('psy2')){v.when='Media tarde, con la merienda o solo con agua · 2 h lejos del magnesio'}
+  if(v=f('mg')){v.when='Noche'}
+  const O=['col','psy1','cre','d3','cur','mel','psy2','mg'];const rk=x=>{const i=O.indexOf(x.id);return i<0?O.length:i};
+  S.supps=S.supps.map((x,i)=>[x,i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(z=>z[0]);
+  S.ordV=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function activar(code){const tk=(code.match(/[A-Za-z0-9_-]{60,}/g)||[]).sort((a,b)=>b.length-a.length)[0]||'';const o=JSON.parse(atob(tk.replace(/-/g,'+').replace(/_/g,'/')));if(!o.v||!o.t)throw 0;S.vlink=o.v;S.topic=o.t;localStorage.setItem(KEY,JSON.stringify(S))}
 try{const m=location.hash.match(/^#a=(.+)$/);if(m){activar(m[1]);history.replaceState(null,'',location.pathname)}}catch(e){}
 const PUB='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzXujb3xN+ERQ7HO4jHtUWeNdBgwTFaaKXnY2SsjxcESqzO8Z/CPOT/uG5IFT9V7YKzpGJ9r2x5j4Ew+nAP9i75F9BoMsOV5ygIaX773fLVbSEGufEWqZ4U8cplK2u+qlv2ep7LJA+pyVWncmvUL08HViYHgtO2TsgTLuL8R/FoX2WwOiVhnZ979o/3Qq0w0ty6gyUy7wSBJ/kTpy1l30WNE6EmoVx3clbPCfs23Zs1cv61JZ4ySM4JfzVwny5Q3mZrR159pxsWn1ash3nkpf36oTn8dB1/17nkxH+i45vqQwCHK/AAEJmxJ33T7M+2FIdbPEeiIzNaR5T3izsnarPQIDAQAB';
@@ -319,7 +330,7 @@ const fmt=s=>{const d=parse(s);return DN[d.getDay()]+' '+d.getDate()+'/'+(d.getM
 let cur=iso(new Date());
 const day=s=>S.days[s]||(S.days[s]={});
 
-const CHK=['h_med','h_mov','h_tai','r_fisio','h_com','h_cen','h_cena'];
+const CHK=['h_med','h_mov','r_fisio','h_com','h_cen','h_cena'];
 const PAIN=[['p_tob','v_tob'],['p_rod','v_rod'],['p_mun','v_mun']];
 const doneIn=(d,L)=>!!(d&&d.ex&&L.some(e=>d.ex[e.k]));
 const rut1Done=d=>!!(d&&(d.r_cal||d.r_cad||d.r_eq||d.r_abd))||doneIn(d,EX.filter(e=>e.r!==2));

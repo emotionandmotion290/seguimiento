@@ -303,6 +303,15 @@ if(!S.ordV){const f=id=>S.supps.find(x=>x.id===id);let v;
   const O=['col','psy1','cre','d3','cur','mel','psy2','mg'];const rk=x=>{const i=O.indexOf(x.id);return i<0?O.length:i};
   S.supps=S.supps.map((x,i)=>[x,i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(z=>z[0]);
   S.ordV=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if((S.ordV||0)<2){const f=id=>S.supps.find(x=>x.id===id);let v;
+  if(v=f('psy1')){v.dose='1 cucharadita (5 g: pésala una vez en la báscula) en un vaso grande de agua, beber enseguida y otro vaso de agua después'}
+  if(v=f('psy2')){v.name='Psyllium · justo antes de la comida (desde el 19/12)';v.dose='1 cucharadita (5 g) en un vaso grande de agua, beber enseguida y otro vaso de agua después';v.when='Justo antes de la comida · pastillas, 1 h antes o después'}
+  if(v=f('d3')){v.when='Merienda, con los frutos secos (la grasa ayuda a absorberla) · ya no las cápsulas'}
+  if(v=f('cur')){v.when='Merienda'}
+  if(v=f('mel')){v.when='Merienda'}
+  const O=['col','psy1','cre','psy2','d3','cur','mel','mg'];const rk=x=>{const i=O.indexOf(x.id);return i<0?O.length:i};
+  S.supps=S.supps.map((x,i)=>[x,i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(z=>z[0]);
+  S.ordV=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function activar(code){const tk=(code.match(/[A-Za-z0-9_-]{60,}/g)||[]).sort((a,b)=>b.length-a.length)[0]||'';const o=JSON.parse(atob(tk.replace(/-/g,'+').replace(/_/g,'/')));if(!o.v||!o.t)throw 0;S.vlink=o.v;S.topic=o.t;localStorage.setItem(KEY,JSON.stringify(S))}
 try{const m=location.hash.match(/^#a=(.+)$/);if(m){activar(m[1]);history.replaceState(null,'',location.pathname)}}catch(e){}
 const PUB='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzXujb3xN+ERQ7HO4jHtUWeNdBgwTFaaKXnY2SsjxcESqzO8Z/CPOT/uG5IFT9V7YKzpGJ9r2x5j4Ew+nAP9i75F9BoMsOV5ygIaX773fLVbSEGufEWqZ4U8cplK2u+qlv2ep7LJA+pyVWncmvUL08HViYHgtO2TsgTLuL8R/FoX2WwOiVhnZ979o/3Qq0w0ty6gyUy7wSBJ/kTpy1l30WNE6EmoVx3clbPCfs23Zs1cv61JZ4ySM4JfzVwny5Q3mZrR159pxsWn1ash3nkpf36oTn8dB1/17nkxH+i45vqQwCHK/AAEJmxJ33T7M+2FIdbPEeiIzNaR5T3izsnarPQIDAQAB';

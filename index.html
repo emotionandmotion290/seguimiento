@@ -134,6 +134,11 @@ th:first-child,td:first-child{text-align:left}
   </div>
 
   <div class="card">
+    <h2>Rodilla</h2>
+    <div class="row"><label for="h_lir">Lámpara infrarroja en la rodilla<small>10-15 min, 1 o 2 veces al día, mejor después del ejercicio o por la noche. A la distancia que diga el aparato (suele ser 30-50 cm): calor agradable, nunca quemazón. No mirar la luz. Ese día no, si la rodilla está hinchada y caliente, o si hay herida o crema en la piel. Es un complemento: lo que cura el tendón es el ejercicio del fisio.</small></label><input type="checkbox" id="h_lir"></div>
+  </div>
+
+  <div class="card">
     <h2>Dolor (0 = nada · 10 = máximo)</h2>
     <div class="pain"><div class="top"><span><i class="dot" style="background:var(--series-1)"></i>Tobillo derecho</span><span class="val" id="v_tob">–</span></div><input type="range" min="0" max="10" step="1" id="p_tob"></div>
     <div class="pain"><div class="top"><span><i class="dot" style="background:var(--series-2)"></i>Rodilla derecha</span><span class="val" id="v_rod">–</span></div><input type="range" min="0" max="10" step="1" id="p_rod"></div>
@@ -339,7 +344,7 @@ const fmt=s=>{const d=parse(s);return DN[d.getDay()]+' '+d.getDate()+'/'+(d.getM
 let cur=iso(new Date());
 const day=s=>S.days[s]||(S.days[s]={});
 
-const CHK=['h_med','h_mov','r_fisio','h_com','h_cen','h_cena'];
+const CHK=['h_med','h_mov','r_fisio','h_lir','h_com','h_cen','h_cena'];
 const PAIN=[['p_tob','v_tob'],['p_rod','v_rod'],['p_mun','v_mun']];
 const doneIn=(d,L)=>!!(d&&d.ex&&L.some(e=>d.ex[e.k]));
 const rut1Done=d=>!!(d&&(d.r_cal||d.r_cad||d.r_eq||d.r_abd))||doneIn(d,EX.filter(e=>e.r!==2));

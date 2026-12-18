@@ -155,6 +155,8 @@ th:first-child,td:first-child{text-align:left}
     <div class="row"><label for="h_cena">Cené temprano y ligero</label><input type="checkbox" id="h_cena"></div>
     <div class="row"><label for="g_val">Glucosa (mg/dL, opcional)<small>Si usas sensor o glucómetro</small></label><input type="number" id="g_val" inputmode="numeric" style="max-width:110px"></div>
     <div class="row"><label for="g_mom">Momento</label><select id="g_mom" style="max-width:170px"><option value="">—</option><option>En ayunas</option><option>2 h después de comer</option><option>Antes de dormir</option></select></div>
+    <div class="row"><label for="w_kg">Peso (kg) · una vez por semana<small>El domingo por la mañana, después de ir al baño, antes de desayunar y sin ropa</small></label><input type="number" id="w_kg" inputmode="decimal" step="0.1" style="max-width:110px"></div>
+    <div class="row"><label for="w_cm">Cintura (cm)<small>Con cinta métrica, a la altura del ombligo, sin apretar. Ideal: menos de 94</small></label><input type="number" id="w_cm" inputmode="decimal" step="0.5" style="max-width:110px"></div>
   </div>
 
   <div class="card">
@@ -386,13 +388,13 @@ function renderHoy(){
   const d=S.days[cur]||{};
   CHK.forEach(k=>$(k).checked=!!d[k]);
   PAIN.forEach(([p,v])=>{const has=d[p]!=null;$(p).value=has?d[p]:0;$(v).textContent=has?d[p]:'–';$(p).style.opacity=has?1:.45});
-  $('g_val').value=d.g_val??'';$('g_mom').value=d.g_mom||'';$('notas').value=d.notas||'';
+  $('g_val').value=d.g_val??'';$('w_kg').value=d.w_kg??'';$('w_cm').value=d.w_cm??'';$('g_mom').value=d.g_mom||'';$('notas').value=d.notas||'';
   const wd=parse(cur).getDay(),day1=S.rutDays.includes(wd),st2=r2State(cur),day2=st2===1;
   const r2txt=day2&&finde()?(wd===6?' (hoy o mañana)':wd===0?' (si no la hiciste ayer)':''):'';
   $('tocaHoy').textContent=day1?'· toca hoy':'';
   $('toca2').textContent=day2?'· toca hoy'+r2txt:'';
   $('rut2OffTxt').textContent=st2===-1?'La rutina 2 ya la hiciste ayer: hoy, descanso.':'Hoy no toca la rutina 2.';
-  $('planHoy').innerHTML=[day1?'Rutina 1 del fisio':'',day2?'Rutina 2 del fisio'+r2txt:'',st2===-1?'Rutina 2: ya la hiciste ayer. Hoy, descanso: solo caminar':'',(!day1&&st2===0)?'Descanso de ejercicios: solo caminar':''].filter(Boolean).map(x=>'• '+x).join('<br>')+'<br><span class="note">Todos los días: meditación, suplementos y caminar tras comer y cenar.</span>';
+  $('planHoy').innerHTML=[day1?'Rutina 1 del fisio':'',day2?'Rutina 2 del fisio'+r2txt:'',st2===-1?'Rutina 2: ya la hiciste ayer. Hoy, descanso: solo caminar':'',(!day1&&st2===0)?'Descanso de ejercicios: solo caminar':'',parse(cur).getDay()===0?'Domingo: pésate y mide la cintura (abajo, en «Glucosa y hábitos»)':''].filter(Boolean).map(x=>'• '+x).join('<br>')+'<br><span class="note">Todos los días: meditación, suplementos y caminar tras comer y cenar.</span>';
   rutCard(d,wd,EX.filter(e=>e.r!==2),day1,'',renderHoy.force===cur,rut1Done(d));
   rutCard(d,wd,EX.filter(e=>e.r===2),day2,'2',renderHoy.force2===cur,rut2Done(d));
   const L=$('suppList');L.innerHTML='';
@@ -414,6 +416,7 @@ CHK.forEach(k=>$(k).onchange=()=>{day(cur)[k]=$(k).checked;save()});
 PAIN.forEach(([p,v])=>{$(p).oninput=()=>{day(cur)[p]=+$(p).value;$(v).textContent=$(p).value;$(p).style.opacity=1;save()}});
 $('g_val').onchange=()=>{const x=day(cur);x.g_val=$('g_val').value===''?null:+$('g_val').value;save()};
 $('g_mom').onchange=()=>{day(cur).g_mom=$('g_mom').value;save()};
+['w_kg','w_cm'].forEach(k=>$(k).onchange=()=>{const x=day(cur);const v=$(k).value.replace(',','.');x[k]=v===''?null:+v;save()});
 $('notas').oninput=()=>{day(cur).notas=$('notas').value;save()};
 $('actBtn').onclick=()=>{try{activar($('actCode').value);renderHoy();renderEx();loadVM().catch(()=>{});alert('Listo: ya tienes tus vídeos y el envío directo.')}catch(e){alert('Ese código no es válido. Cópialo entero.')}};
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-k]');if(!a||!S.topic)return;if(VM&&!VM[a.dataset.k])return;ev.preventDefault();playEx(a.dataset.k,a.dataset.n).then(ok=>{if(!ok)window.open(a.href,'_blank','noopener')})});
@@ -524,6 +527,7 @@ $('copyWeek').onclick=async()=>{
     '4. Suplementos: '+(S.supps.map(x=>x.name+' '+(sup[x.name]||0)+'/'+(x.each?Math.ceil(7/x.each):7)).join(', ')||'ninguno'));
   const gl=[];for(let i=0;i<7;i++){const s=addDays(today,-i);const d=S.days[s];if(d&&d.g_val)gl.push(fmt(s)+' '+d.g_val+(d.g_mom?' ('+d.g_mom+')':''))}
   if(gl.length)lines.push('5. Glucosa: '+gl.join('; '));
+  {let w=null;for(let i=0;i<30&&!w;i++){const s=addDays(today,-i);const d=S.days[s];if(d&&(d.w_kg||d.w_cm))w=[s,d]}if(w)lines.push('5b. Peso y cintura ('+fmt(w[0])+'): '+(w[1].w_kg?w[1].w_kg+' kg':'peso sin apuntar')+', '+(w[1].w_cm?w[1].w_cm+' cm':'cintura sin apuntar'))}
   const ob=allObs(today,7);if(ob.length)lines.push('6. Observaciones:',...ob.map(o=>'- '+fmt(o.s)+' · '+o.n+': '+o.t));
   const txt=lines.join('\n');
   try{await navigator.clipboard.writeText(txt);alert('Copiado. Pégalo en el grupo Salud.')}catch(e){prompt('Copia este texto:',txt)}
